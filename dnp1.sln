@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "dnp1", "dnp1\dnp1.csproj", "{8774833D-C0BE-4080-BB0B-D297069EE355}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Exercises", "Exercises", "{7416FCAE-89FE-4FE5-B3AF-C9D61615EA83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ex3", "Ex3\Ex3.csproj", "{4DDE3748-7380-4C8C-8DE3-004B582352D7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ex4", "Ex4\Ex4.csproj", "{5E2D5DF8-DACB-4133-AA35-1619F2E50C62}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8774833D-C0BE-4080-BB0B-D297069EE355}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8774833D-C0BE-4080-BB0B-D297069EE355}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8774833D-C0BE-4080-BB0B-D297069EE355}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8774833D-C0BE-4080-BB0B-D297069EE355}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4DDE3748-7380-4C8C-8DE3-004B582352D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4DDE3748-7380-4C8C-8DE3-004B582352D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4DDE3748-7380-4C8C-8DE3-004B582352D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DDE3748-7380-4C8C-8DE3-004B582352D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E2D5DF8-DACB-4133-AA35-1619F2E50C62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E2D5DF8-DACB-4133-AA35-1619F2E50C62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E2D5DF8-DACB-4133-AA35-1619F2E50C62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E2D5DF8-DACB-4133-AA35-1619F2E50C62}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4DDE3748-7380-4C8C-8DE3-004B582352D7} = {7416FCAE-89FE-4FE5-B3AF-C9D61615EA83}
+		{5E2D5DF8-DACB-4133-AA35-1619F2E50C62} = {7416FCAE-89FE-4FE5-B3AF-C9D61615EA83}
+	EndGlobalSection
+EndGlobal
