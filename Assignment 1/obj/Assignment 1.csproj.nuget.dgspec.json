@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\flugt\\RiderProjects\\dnp1\\dnp1\\dnp1.csproj": {}
+    "C:\\Users\\flugt\\RiderProjects\\dnp1\\Assignment 1\\Assignment 1.csproj": {}
   },
   "projects": {
-    "C:\\Users\\flugt\\RiderProjects\\dnp1\\dnp1\\dnp1.csproj": {
+    "C:\\Users\\flugt\\RiderProjects\\dnp1\\Assignment 1\\Assignment 1.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\flugt\\RiderProjects\\dnp1\\dnp1\\dnp1.csproj",
-        "projectName": "dnp1",
-        "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\dnp1\\dnp1.csproj",
+        "projectUniqueName": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Assignment 1\\Assignment 1.csproj",
+        "projectName": "Assignment 1",
+        "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Assignment 1\\Assignment 1.csproj",
         "packagesPath": "C:\\Users\\flugt\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\dnp1\\obj\\",
+        "outputPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Assignment 1\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\flugt\\AppData\\Roaming\\NuGet\\NuGet.Config"
