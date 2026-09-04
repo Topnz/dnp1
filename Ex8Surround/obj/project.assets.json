@@ -8,19 +8,19 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\flugt\\.nuget\\packages\\": {}
+    "C:\\Users\\alexa\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex8Surround\\Ex8Surround.csproj",
+      "projectUniqueName": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex8Surround\\Ex8Surround.csproj",
       "projectName": "Ex8Surround",
-      "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex8Surround\\Ex8Surround.csproj",
-      "packagesPath": "C:\\Users\\flugt\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex8Surround\\obj\\",
+      "projectPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex8Surround\\Ex8Surround.csproj",
+      "packagesPath": "C:\\Users\\alexa\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex8Surround\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\flugt\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\alexa\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
