@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ex11ArrayClumps")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dbbf15f6ef3f73bd27bd0ea010269c455be1b4bf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72f4b5315898f19d8025b33cdc8716b66c97a032")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ex11ArrayClumps")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ex11ArrayClumps")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

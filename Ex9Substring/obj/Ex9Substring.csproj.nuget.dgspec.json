@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj": {}
+    "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj": {}
   },
   "projects": {
-    "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj": {
+    "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj",
+        "projectUniqueName": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj",
         "projectName": "Ex9Substring",
-        "projectPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj",
-        "packagesPath": "C:\\Users\\alexa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex9Substring\\obj\\",
+        "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex9Substring\\Ex9Substring.csproj",
+        "packagesPath": "C:\\Users\\flugt\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex9Substring\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\alexa\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\flugt\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"

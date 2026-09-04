@@ -8,19 +8,19 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\alexa\\.nuget\\packages\\": {}
+    "C:\\Users\\flugt\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex10BigDiff\\Ex10BigDiff.csproj",
+      "projectUniqueName": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex10BigDiff\\Ex10BigDiff.csproj",
       "projectName": "Ex10BigDiff",
-      "projectPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex10BigDiff\\Ex10BigDiff.csproj",
-      "packagesPath": "C:\\Users\\alexa\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex10BigDiff\\obj\\",
+      "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex10BigDiff\\Ex10BigDiff.csproj",
+      "packagesPath": "C:\\Users\\flugt\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex10BigDiff\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\alexa\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\flugt\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"

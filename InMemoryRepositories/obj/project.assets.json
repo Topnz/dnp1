@@ -1,26 +1,64 @@
 {
   "version": 4,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "Entities/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Entities.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Entities.dll": {}
+        }
+      },
+      "RepositoryContracts/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Entities": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/RepositoryContracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/RepositoryContracts.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "Entities/1.0.0": {
+      "type": "project",
+      "path": "../Entities/Entities.csproj",
+      "msbuildProject": "../Entities/Entities.csproj"
+    },
+    "RepositoryContracts/1.0.0": {
+      "type": "project",
+      "path": "../RepositoryContracts/RepositoryContracts.csproj",
+      "msbuildProject": "../RepositoryContracts/RepositoryContracts.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "Entities >= 1.0.0",
+      "RepositoryContracts >= 1.0.0"
+    ]
   },
   "packageFolders": {
-    "C:\\Users\\alexa\\.nuget\\packages\\": {}
+    "C:\\Users\\flugt\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Assignment 1\\Assignment 1.csproj",
-      "projectName": "Assignment 1",
-      "projectPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Assignment 1\\Assignment 1.csproj",
-      "packagesPath": "C:\\Users\\alexa\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Assignment 1\\obj\\",
+      "projectUniqueName": "C:\\Users\\flugt\\RiderProjects\\dnp1\\InMemoryRepositories\\InMemoryRepositories.csproj",
+      "projectName": "InMemoryRepositories",
+      "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\InMemoryRepositories\\InMemoryRepositories.csproj",
+      "packagesPath": "C:\\Users\\flugt\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\InMemoryRepositories\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\alexa\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\flugt\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -32,7 +70,14 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\flugt\\RiderProjects\\dnp1\\Entities\\Entities.csproj": {
+              "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Entities\\Entities.csproj"
+            },
+            "C:\\Users\\flugt\\RiderProjects\\dnp1\\RepositoryContracts\\RepositoryContracts.csproj": {
+              "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\RepositoryContracts\\RepositoryContracts.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj": {}
+    "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj": {}
   },
   "projects": {
-    "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj": {
+    "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj",
+        "projectUniqueName": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj",
         "projectName": "Ex11ArrayClumps",
-        "projectPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj",
-        "packagesPath": "C:\\Users\\alexa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\alexa\\RiderProjects\\dnp1\\Ex11ArrayClumps\\obj\\",
+        "projectPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex11ArrayClumps\\Ex11ArrayClumps.csproj",
+        "packagesPath": "C:\\Users\\flugt\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\flugt\\RiderProjects\\dnp1\\Ex11ArrayClumps\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\alexa\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\flugt\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
