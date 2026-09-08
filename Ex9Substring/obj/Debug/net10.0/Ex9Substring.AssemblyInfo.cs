@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ex9Substring")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+72f4b5315898f19d8025b33cdc8716b66c97a032")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0e273e98c64a747a267e470715e29b1c5873db1b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ex9Substring")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ex9Substring")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
