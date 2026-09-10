@@ -1,6 +1,6 @@
-﻿using Entities;
+using Entities;
 
-namespace ReposityContracts;
+namespace RepositoryContracts;
 
 public interface ICommentRepository
 {
@@ -8,5 +8,5 @@ public interface ICommentRepository
     Task UpdateAsync(Comment comment);
     Task DeleteAsync(int id);
     Task<Comment> GetSingleAsync(int id);
-    IQueryable<Comment> GetManyAsync();
+    IQueryable<Comment> GetMany();
 }
