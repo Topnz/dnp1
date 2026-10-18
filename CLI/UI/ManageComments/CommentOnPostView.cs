@@ -17,11 +17,7 @@ public class CommentOnPostView(ICommentRepository commentRepository)
             return;
         }
         
-        Comment comment = new()
-        {
-            Body = body,
-            PostId = postId
-        };
+        Comment comment = new(body, postId, userId: 0);
 
         Comment createdComment = await commentRepository.AddAsync(comment);
         
