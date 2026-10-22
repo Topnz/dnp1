@@ -1,0 +1,60 @@
+@using ApiContracts
+@using BlazorApp.Services
+@inject ICommentService CommentService
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Skriv en kommentar</h5>
+        <ErrorMessage Message="@errorMessage"/>
+
+        <div class="mb-2">
+            <UserSelect Users="Users" @bind-Value="userId"/>
+        </div>
+        <div class="mb-2">
+            <textarea class="form-control" rows="3" placeholder="Din kommentar..." @bind="body"></textarea>
+        </div>
+        <button class="btn btn-primary" @onclick="AddCommentAsync" disabled="@isSaving">Tilføj kommentar</button>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public int PostId { get; set; }
+    [Parameter, EditorRequired] public List<UserDto> Users { get; set; } = new();
+    [Parameter] public EventCallback<CommentDto> OnCommentAdded { get; set; }
+
+    private int? userId;
+    private string body = "";
+    private string? errorMessage;
+    private bool isSaving;
+
+    private async Task AddCommentAsync()
+    {
+        errorMessage = null;
+        if (userId is null)
+        {
+            errorMessage = "Vælg en bruger";
+            return;
+        }
+
+        isSaving = true;
+        try
+        {
+            CommentDto created = await CommentService.AddCommentAsync(new CreateCommentDto
+            {
+                Body = body,
+                PostId = PostId,
+                UserId = userId.Value
+            });
+            body = "";
+            await OnCommentAdded.InvokeAsync(created);
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+}

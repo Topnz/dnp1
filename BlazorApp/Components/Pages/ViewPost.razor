@@ -1,0 +1,110 @@
+@page "/posts/{Id:int}"
+@inject IPostService PostService
+@inject ICommentService CommentService
+@inject IUserService UserService
+@inject NavigationManager Navigation
+
+<PageTitle>@(post?.Title ?? "Post")</PageTitle>
+
+<a href="posts">&larr; Tilbage til posts</a>
+
+<ErrorMessage Message="@errorMessage"/>
+
+@if (post is null)
+{
+    @if (errorMessage is null)
+    {
+        <p>Henter...</p>
+    }
+}
+else
+{
+    <div class="card my-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h1 class="card-title h3">@post.Title</h1>
+                    <h6 class="card-subtitle mb-3 text-muted">af @userNames.GetValueOrDefault(post.UserId, "Ukendt")</h6>
+                </div>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-secondary" href="posts/@post.Id/edit">Rediger</a>
+                    <button class="btn btn-sm btn-outline-danger" @onclick="DeletePostAsync">Slet post</button>
+                </div>
+            </div>
+            <p class="card-text" style="white-space: pre-line;">@post.Body</p>
+        </div>
+    </div>
+
+    <h4>Kommentarer (@comments.Count)</h4>
+    <CommentList Comments="comments" UserNames="userNames" OnDelete="DeleteCommentAsync" OnUpdated="OnCommentUpdated"/>
+
+    <AddCommentForm PostId="post.Id" Users="users" OnCommentAdded="OnCommentAdded"/>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PostDto? post;
+    private List<CommentDto> comments = new();
+    private List<UserDto> users = new();
+    private Dictionary<int, string> userNames = new();
+    private string? errorMessage;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        errorMessage = null;
+        try
+        {
+            post = await PostService.GetPostAsync(Id);
+            comments = await CommentService.GetCommentsAsync(postId: Id);
+            users = await UserService.GetUsersAsync();
+            userNames = users.ToDictionary(u => u.Id, u => u.Username);
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+        }
+    }
+
+    private void OnCommentAdded(CommentDto comment)
+    {
+        comments.Add(comment);
+    }
+
+    private void OnCommentUpdated(CommentDto updated)
+    {
+        int index = comments.FindIndex(c => c.Id == updated.Id);
+        if (index >= 0)
+        {
+            comments[index] = updated;
+        }
+    }
+
+    private async Task DeleteCommentAsync(CommentDto comment)
+    {
+        errorMessage = null;
+        try
+        {
+            await CommentService.DeleteCommentAsync(comment.Id);
+            comments.Remove(comment);
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+        }
+    }
+
+    private async Task DeletePostAsync()
+    {
+        errorMessage = null;
+        try
+        {
+            await PostService.DeletePostAsync(Id);
+            Navigation.NavigateTo("posts");
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+        }
+    }
+}

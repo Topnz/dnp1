@@ -1,0 +1,52 @@
+@page "/users"
+@using ApiContracts
+@using BlazorApp.Services
+@inject IUserService UserService
+
+<PageTitle>Brugere</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Brugere</h1>
+    <a class="btn btn-primary" href="users/create">Opret bruger</a>
+</div>
+
+<ErrorMessage Message="@errorMessage"/>
+
+@if (users is null)
+{
+    <p>Henter...</p>
+}
+else if (users.Count == 0)
+{
+    <p class="text-muted">Der er ingen brugere endnu.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (UserDto user in users)
+        {
+            <li class="list-group-item">
+                <a href="posts?userId=@user.Id">@user.Username</a>
+                <span class="text-muted">(id @user.Id)</span>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private List<UserDto>? users;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            users = await UserService.GetUsersAsync();
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+            users = new();
+        }
+    }
+}

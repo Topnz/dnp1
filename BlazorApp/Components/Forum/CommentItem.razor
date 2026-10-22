@@ -1,0 +1,75 @@
+@inject ICommentService CommentService
+
+<li class="list-group-item">
+    <div class="d-flex justify-content-between">
+        <strong>@AuthorName</strong>
+        @if (!isEditing)
+        {
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" @onclick="StartEditing">Rediger</button>
+                <button class="btn btn-sm btn-outline-danger" @onclick="() => OnDelete.InvokeAsync(Comment)">Slet</button>
+            </div>
+        }
+    </div>
+
+    @if (isEditing)
+    {
+        <ErrorMessage Message="@errorMessage"/>
+        <textarea class="form-control my-2" rows="3" @bind="editBody"></textarea>
+        <button class="btn btn-sm btn-primary" @onclick="SaveAsync" disabled="@isSaving">Gem</button>
+        <button class="btn btn-sm btn-link" @onclick="CancelEditing">Annuller</button>
+    }
+    else
+    {
+        <p class="mb-0">@Comment.Body</p>
+    }
+</li>
+
+@code {
+    [Parameter, EditorRequired] public CommentDto Comment { get; set; } = null!;
+    [Parameter] public string AuthorName { get; set; } = "Ukendt";
+    [Parameter] public EventCallback<CommentDto> OnDelete { get; set; }
+    [Parameter] public EventCallback<CommentDto> OnUpdated { get; set; }
+
+    private bool isEditing;
+    private bool isSaving;
+    private string editBody = "";
+    private string? errorMessage;
+
+    private void StartEditing()
+    {
+        editBody = Comment.Body;
+        errorMessage = null;
+        isEditing = true;
+    }
+
+    private void CancelEditing()
+    {
+        isEditing = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        errorMessage = null;
+        isSaving = true;
+        try
+        {
+            CommentDto updated = await CommentService.UpdateCommentAsync(Comment.Id, new UpdateCommentDto
+            {
+                Body = editBody,
+                PostId = Comment.PostId,
+                UserId = Comment.UserId
+            });
+            isEditing = false;
+            await OnUpdated.InvokeAsync(updated);
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+}

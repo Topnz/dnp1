@@ -2,6 +2,7 @@ using BusinessLogic.Services;
 using FileRepositories;
 using RepositoryContracts;
 using WebAPI;
+using WebAPI.DummyData;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +25,9 @@ builder.Services.AddExceptionHandler<BusinessExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+// Dummy data til udvikling. Fjern denne linje og mappen DummyData, når der skiftes til en database.
+await DummyDataSeeder.SeedAsync(app.Services, Path.Combine(app.Environment.ContentRootPath, "DummyData", "dummy-data.json"));
 
 app.UseExceptionHandler();
 

@@ -1,0 +1,212 @@
+{
+  "users": [
+    { "id": 1, "username": "anna", "password": "anna123" },
+    { "id": 2, "username": "mikkel", "password": "mikkel123" },
+    { "id": 3, "username": "sofie", "password": "sofie123" },
+    { "id": 4, "username": "jonas", "password": "jonas123" },
+    { "id": 5, "username": "emma", "password": "emma123" },
+    { "id": 6, "username": "frederik", "password": "frederik123" },
+    { "id": 7, "username": "laura", "password": "laura123" },
+    { "id": 8, "username": "oliver", "password": "oliver123" },
+    { "id": 9, "username": "ida", "password": "ida123" },
+    { "id": 10, "username": "magnus", "password": "magnus123" }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Velkommen til forummet!",
+      "body": "Hej alle sammen og velkommen. Her kan vi snakke om programmering, studiet og alt muligt andet. Husk at være søde ved hinanden, og skriv gerne et indlæg og præsentér jer selv.",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "title": "Hvad er forskellen på async og multithreading?",
+      "body": "Jeg har svært ved at forstå, hvornår man bruger async/await, og hvornår man skal starte nye tråde. Er async ikke bare tråde under motorhjelmen? Nogen der kan forklare det enkelt?",
+      "userId": 2
+    },
+    {
+      "id": 3,
+      "title": "Blazor Server eller WebAssembly?",
+      "body": "Vi skal vælge mellem Blazor Server og Blazor WebAssembly til vores semesterprojekt. Hvad er jeres erfaringer? Vi tænker mest på performance og hvor nemt det er at deploye.",
+      "userId": 3
+    },
+    {
+      "id": 4,
+      "title": "Tips til eksamen i DNP",
+      "body": "Eksamen nærmer sig. Hvad har I gjort for at forberede jer? Jeg tænker på at lave et lille projekt fra bunden med Web API, Blazor og EF Core for at få det hele ind på rygraden.",
+      "userId": 4
+    },
+    {
+      "id": 5,
+      "title": "Min første Web API virker!",
+      "body": "Efter tre timers debugging fandt jeg ud af, at jeg havde glemt [ApiController] på min controller. Nu virker det hele. Skriver det her, hvis andre sidder fast med det samme.",
+      "userId": 5
+    },
+    {
+      "id": 6,
+      "title": "Hvorfor bruge interfaces til repositories?",
+      "body": "Vores underviser siger, at vi skal have IUserRepository osv. i stedet for bare at bruge klasserne direkte. Hvad er pointen, når der kun er én implementering?",
+      "userId": 6
+    },
+    {
+      "id": 7,
+      "title": "Kaffemaskinen på 3. sal er i stykker igen",
+      "body": "Bare en advarsel til alle, der sidder i grupperummene på 3. sal. Kaffemaskinen virker ikke. Nærmeste alternativ er kantinen, men den lukker kl. 14.",
+      "userId": 7
+    },
+    {
+      "id": 8,
+      "title": "LINQ: Where før eller efter Select?",
+      "body": "Gør det nogen forskel for performance, om man skriver Where før Select eller omvendt? Jeg har set begge dele i eksempler.",
+      "userId": 8
+    },
+    {
+      "id": 9,
+      "title": "Søger gruppe til SEP",
+      "body": "Jeg mangler en gruppe til semesterprojektet. Jeg er glad for backend og databaser, men vil også gerne lære mere frontend. Skriv en kommentar, hvis I mangler en.",
+      "userId": 9
+    },
+    {
+      "id": 10,
+      "title": "Git merge conflicts driver mig til vanvid",
+      "body": "Hver gang vi merger, får vi konflikter i .csproj og launchSettings.json. Hvordan undgår I det i jeres grupper?",
+      "userId": 10
+    },
+    {
+      "id": 11,
+      "title": "Anbefalinger til C# bøger?",
+      "body": "Jeg vil gerne blive bedre til C# ud over det, vi lærer i timerne. Er der nogen bøger eller kurser, I kan anbefale?",
+      "userId": 1
+    },
+    {
+      "id": 12,
+      "title": "Dependency injection forklaret som til en femårig",
+      "body": "Jeg prøvede at forklare DI til min lillebror: I stedet for at du selv bager kagen, får du den leveret. Du er ligeglad med, hvem der har bagt den, bare det er en kage. Giver det mening?",
+      "userId": 2
+    },
+    {
+      "id": 13,
+      "title": "Hvordan håndterer I fejl i Blazor?",
+      "body": "Når API'et returnerer en fejl, vil jeg gerne vise en pæn besked til brugeren. Bruger I try/catch i hver komponent, eller har I en smartere løsning?",
+      "userId": 3
+    },
+    {
+      "id": 14,
+      "title": "Fredagsbar på fredag",
+      "body": "Der er fredagsbar i kantinen fra kl. 15. Der er quiz kl. 17, og vinderholdet får en kasse sodavand. Kom og vær med!",
+      "userId": 7
+    },
+    {
+      "id": 15,
+      "title": "Records vs classes til DTO'er",
+      "body": "Vi bruger classes til vores DTO'er, men jeg har set mange bruge records. Er der en god grund til at skifte?",
+      "userId": 4
+    },
+    {
+      "id": 16,
+      "title": "EF Core migrations fejler",
+      "body": "Når jeg kører dotnet ef migrations add, får jeg 'Unable to create an object of type DbContext'. Har nogen set den før?",
+      "userId": 5
+    },
+    {
+      "id": 17,
+      "title": "Hvilken IDE bruger I?",
+      "body": "Rider, Visual Studio eller VS Code? Jeg er lige skiftet til Rider og synes, det er rigtig godt, men det bruger meget RAM.",
+      "userId": 8
+    },
+    {
+      "id": 18,
+      "title": "REST: PUT eller PATCH?",
+      "body": "Hvornår skal man bruge PUT, og hvornår skal man bruge PATCH? I vores projekt bruger vi PATCH til alt, men jeg er ikke sikker på, det er rigtigt.",
+      "userId": 6
+    },
+    {
+      "id": 19,
+      "title": "Studiegruppe i weekenden",
+      "body": "Vi er nogle stykker, der mødes på biblioteket lørdag kl. 10 og arbejder på opgaverne. Alle er velkomne.",
+      "userId": 9
+    },
+    {
+      "id": 20,
+      "title": "Unit tests: hvor meget skal man teste?",
+      "body": "Skal man teste alt, eller kun forretningslogikken? Det føles lidt overflødigt at teste controllere, der bare kalder en service.",
+      "userId": 10
+    }
+  ],
+  "comments": [
+    { "body": "Tak, Anna! Glæder mig til at bruge det.", "postId": 1, "userId": 2 },
+    { "body": "Hej alle, jeg hedder Sofie og læser 3. semester.", "postId": 1, "userId": 3 },
+    { "body": "Fedt initiativ!", "postId": 1, "userId": 6 },
+    { "body": "Hej! Jonas her, 2. semester.", "postId": 1, "userId": 4 },
+
+    { "body": "Async handler om ikke at blokere, mens man venter på noget (fx netværk). Det behøver ikke at bruge en ekstra tråd.", "postId": 2, "userId": 4 },
+    { "body": "Multithreading er, når du vil lave flere beregninger samtidig. Async er, når du venter på I/O.", "postId": 2, "userId": 8 },
+    { "body": "Tænk på en tjener: han står ikke og venter ved køkkenet, mens maden laves. Han tager imod andre bestillinger imens. Det er async.", "postId": 2, "userId": 1 },
+    { "body": "Den analogi med tjeneren gjorde det klart for mig, tak!", "postId": 2, "userId": 2 },
+
+    { "body": "Server er nemmest at komme i gang med, og man kan kalde backend direkte.", "postId": 3, "userId": 5 },
+    { "body": "WebAssembly er god, hvis I vil have den til at virke offline, men første load er langsommere.", "postId": 3, "userId": 10 },
+    { "body": "Vi brugte Server sidste semester, og det fungerede fint.", "postId": 3, "userId": 7 },
+
+    { "body": "Lav gamle eksamensopgaver, det hjalp mig meget.", "postId": 4, "userId": 1 },
+    { "body": "Forstå flowet fra Blazor til API til repository. Det spørger de tit ind til.", "postId": 4, "userId": 6 },
+    { "body": "Lav et sekvensdiagram over jeres egen kode. Så kan I forklare det til eksamen.", "postId": 4, "userId": 3 },
+    { "body": "God idé med et lille projekt fra bunden. Det gør jeg også.", "postId": 4, "userId": 9 },
+
+    { "body": "Haha, det har vi alle prøvet. Tillykke!", "postId": 5, "userId": 2 },
+    { "body": "Tak for tippet, det sparede mig lige for en time.", "postId": 5, "userId": 8 },
+
+    { "body": "Det gør det nemt at skifte fra fil til database senere uden at ændre resten af koden.", "postId": 6, "userId": 4 },
+    { "body": "Og man kan lave en fake implementering i unit tests.", "postId": 6, "userId": 10 },
+    { "body": "Vi har lige skiftet fra in-memory til filer, og det tog fem minutter pga. interfaces.", "postId": 6, "userId": 1 },
+
+    { "body": "Nej! Det er tredje gang den her måned.", "postId": 7, "userId": 5 },
+    { "body": "Der er en maskine på 1. sal, der virker.", "postId": 7, "userId": 9 },
+    { "body": "Tak for advarslen.", "postId": 7, "userId": 3 },
+
+    { "body": "Where først er som regel bedst, så Select arbejder på færre elementer.", "postId": 8, "userId": 6 },
+    { "body": "Mod en database oversætter EF Core det alligevel til SQL, så der gør det sjældent en forskel.", "postId": 8, "userId": 2 },
+
+    { "body": "Vi mangler én i vores gruppe! Skriver til dig.", "postId": 9, "userId": 4 },
+    { "body": "Os også, vi har tre og søger en fjerde.", "postId": 9, "userId": 7 },
+
+    { "body": "Tilføj launchSettings.json til .gitignore, hvis I har forskellige porte.", "postId": 10, "userId": 3 },
+    { "body": "Merge oftere! Jo længere en branch lever, jo flere konflikter.", "postId": 10, "userId": 8 },
+    { "body": "Vi laver små pull requests, og det har hjulpet meget.", "postId": 10, "userId": 1 },
+
+    { "body": "C# in Depth af Jon Skeet er rigtig god, men lidt avanceret.", "postId": 11, "userId": 10 },
+    { "body": "Microsoft Learn har gode gratis kurser.", "postId": 11, "userId": 5 },
+    { "body": "Jeg kan anbefale at lave Advent of Code i C#.", "postId": 11, "userId": 6 },
+
+    { "body": "Bedste forklaring på DI, jeg har hørt.", "postId": 12, "userId": 9 },
+    { "body": "Og containeren er bageren, der ved, hvilken kage du skal have.", "postId": 12, "userId": 4 },
+
+    { "body": "Vi har lavet en ErrorMessage-komponent, som vi genbruger overalt.", "postId": 13, "userId": 1 },
+    { "body": "Man kan også bruge ErrorBoundary til uventede fejl.", "postId": 13, "userId": 10 },
+
+    { "body": "Vi kommer!", "postId": 14, "userId": 2 },
+    { "body": "Mit hold vinder quizzen i år.", "postId": 14, "userId": 8 },
+    { "body": "Er der også mad?", "postId": 14, "userId": 5 },
+    { "body": "Der er pizza fra kl. 18.", "postId": 14, "userId": 7 },
+
+    { "body": "Records giver value equality og kortere syntaks. Fint til DTO'er.", "postId": 15, "userId": 6 },
+    { "body": "Men hvis I skal bruge required og init, fungerer classes også fint.", "postId": 15, "userId": 3 },
+
+    { "body": "Har du en parameterløs constructor eller en IDesignTimeDbContextFactory?", "postId": 16, "userId": 4 },
+    { "body": "Tjek også, at du kører kommandoen fra den rigtige mappe.", "postId": 16, "userId": 2 },
+    { "body": "Det var mappen! Tak.", "postId": 16, "userId": 5 },
+
+    { "body": "Rider hele vejen.", "postId": 17, "userId": 1 },
+    { "body": "VS Code med C# Dev Kit er blevet ret godt.", "postId": 17, "userId": 9 },
+    { "body": "Visual Studio på Windows, Rider på Mac.", "postId": 17, "userId": 10 },
+
+    { "body": "PUT erstatter hele ressourcen, PATCH opdaterer kun dele af den.", "postId": 18, "userId": 8 },
+    { "body": "Hvis I altid sender alle felter, er PUT nok mest korrekt.", "postId": 18, "userId": 4 },
+
+    { "body": "Jeg kommer! Har I plads til én mere?", "postId": 19, "userId": 6 },
+    { "body": "Der er altid plads.", "postId": 19, "userId": 9 },
+
+    { "body": "Test forretningslogikken grundigt. Controllere kan dækkes af integrationstests.", "postId": 20, "userId": 2 },
+    { "body": "Enig. Tests skal give værdi, ikke bare høj coverage.", "postId": 20, "userId": 3 }
+  ]
+}

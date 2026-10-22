@@ -1,0 +1,61 @@
+@page "/users/create"
+@using ApiContracts
+@using BlazorApp.Services
+@inject IUserService UserService
+
+<PageTitle>Opret bruger</PageTitle>
+
+<h1>Opret bruger</h1>
+
+<div class="card" style="max-width: 400px;">
+    <div class="card-body">
+        <ErrorMessage Message="@errorMessage"/>
+        @if (createdUser is not null)
+        {
+            <div class="alert alert-success">Brugeren "@createdUser.Username" er oprettet (id @createdUser.Id).</div>
+        }
+
+        <div class="mb-3">
+            <label class="form-label">Brugernavn</label>
+            <input class="form-control" @bind="username"/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" @bind="password"/>
+        </div>
+        <button class="btn btn-primary" @onclick="CreateAsync" disabled="@isSaving">Opret</button>
+    </div>
+</div>
+
+@code {
+    private string username = "";
+    private string password = "";
+    private string? errorMessage;
+    private UserDto? createdUser;
+    private bool isSaving;
+
+    private async Task CreateAsync()
+    {
+        errorMessage = null;
+        createdUser = null;
+        isSaving = true;
+        try
+        {
+            createdUser = await UserService.AddUserAsync(new CreateUserDto
+            {
+                Username = username,
+                Password = password
+            });
+            username = "";
+            password = "";
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+}

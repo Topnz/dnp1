@@ -1,0 +1,87 @@
+@page "/posts"
+@inject IPostService PostService
+@inject IUserService UserService
+
+<PageTitle>Posts</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Posts</h1>
+    <a class="btn btn-primary" href="posts/create">Nyt post</a>
+</div>
+
+<div class="input-group mb-3" style="max-width: 500px;">
+    <input class="form-control" placeholder="Søg i titler..." @bind="titleFilter" @bind:event="oninput"
+           @onkeydown="OnSearchKeyDown"/>
+    <button class="btn btn-outline-secondary" @onclick="LoadPostsAsync">Søg</button>
+</div>
+
+@if (UserId is not null)
+{
+    <p>
+        Viser posts af <strong>@userNames.GetValueOrDefault(UserId.Value, "Ukendt")</strong>.
+        <a href="posts">Vis alle</a>
+    </p>
+}
+
+<ErrorMessage Message="@errorMessage"/>
+
+@if (posts is null)
+{
+    <p>Henter...</p>
+}
+else if (posts.Count == 0)
+{
+    <p class="text-muted">Ingen posts fundet.</p>
+}
+else
+{
+    @foreach (PostDto post in posts)
+    {
+        <PostCard Post="post" AuthorName="@userNames.GetValueOrDefault(post.UserId, "Ukendt")"/>
+    }
+}
+
+@code {
+    [SupplyParameterFromQuery] public int? UserId { get; set; }
+
+    private List<PostDto>? posts;
+    private Dictionary<int, string> userNames = new();
+    private string titleFilter = "";
+    private string? errorMessage;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        try
+        {
+            List<UserDto> users = await UserService.GetUsersAsync();
+            userNames = users.ToDictionary(u => u.Id, u => u.Username);
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+        }
+
+        await LoadPostsAsync();
+    }
+
+    private async Task LoadPostsAsync()
+    {
+        try
+        {
+            posts = await PostService.GetPostsAsync(UserId, titleFilter);
+        }
+        catch (HttpRequestException e)
+        {
+            errorMessage = e.Message;
+            posts = new();
+        }
+    }
+
+    private async Task OnSearchKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            await LoadPostsAsync();
+        }
+    }
+}
