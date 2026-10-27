@@ -4,13 +4,13 @@ using RepositoryContracts;
 
 namespace BusinessLogic.Services;
 
-public class CommentsService
+public class CommentsService : ICommentsService
 {
     private readonly ICommentRepository commentRepo;
-    private readonly PostsService postsService;
-    private readonly UsersService usersService;
+    private readonly IPostsService postsService;
+    private readonly IUsersService usersService;
 
-    public CommentsService(ICommentRepository commentRepo, PostsService postsService, UsersService usersService)
+    public CommentsService(ICommentRepository commentRepo, IPostsService postsService, IUsersService usersService)
     {
         this.commentRepo = commentRepo;
         this.postsService = postsService;

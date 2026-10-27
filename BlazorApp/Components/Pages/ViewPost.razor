@@ -26,10 +26,18 @@ else
                     <h1 class="card-title h3">@post.Title</h1>
                     <h6 class="card-subtitle mb-3 text-muted">af @userNames.GetValueOrDefault(post.UserId, "Ukendt")</h6>
                 </div>
-                <div class="d-flex gap-2">
-                    <a class="btn btn-sm btn-outline-secondary" href="posts/@post.Id/edit">Rediger</a>
-                    <button class="btn btn-sm btn-outline-danger" @onclick="DeletePostAsync">Slet post</button>
-                </div>
+                <AuthorizeView>
+                    <Authorized>
+                        @* Only the author of the post may edit or delete it *@
+                        @if (context.User.GetUserId() == post.UserId)
+                        {
+                            <div class="d-flex gap-2">
+                                <a class="btn btn-sm btn-outline-secondary" href="posts/@post.Id/edit">Rediger</a>
+                                <button class="btn btn-sm btn-outline-danger" @onclick="DeletePostAsync">Slet post</button>
+                            </div>
+                        }
+                    </Authorized>
+                </AuthorizeView>
             </div>
             <p class="card-text" style="white-space: pre-line;">@post.Body</p>
         </div>
@@ -38,7 +46,7 @@ else
     <h4>Kommentarer (@comments.Count)</h4>
     <CommentList Comments="comments" UserNames="userNames" OnDelete="DeleteCommentAsync" OnUpdated="OnCommentUpdated"/>
 
-    <AddCommentForm PostId="post.Id" Users="users" OnCommentAdded="OnCommentAdded"/>
+    <AddCommentForm PostId="post.Id" OnCommentAdded="OnCommentAdded"/>
 }
 
 @code {

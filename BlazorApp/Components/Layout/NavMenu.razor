@@ -10,8 +10,27 @@
         </nav>
 
         <nav class="account">
-            <NavLink href="users/create">Opret bruger</NavLink>
-            <NavLink href="login" class="login">Log ind</NavLink>
+            <AuthorizeView>
+                <Authorized>
+                    <span class="username">@context.User.Identity?.Name</span>
+                    <button class="login" @onclick="Logout">Log ud</button>
+                </Authorized>
+                <NotAuthorized>
+                    <NavLink href="users/create">Opret bruger</NavLink>
+                    <NavLink href="login" class="login">Log ind</NavLink>
+                </NotAuthorized>
+            </AuthorizeView>
         </nav>
     </div>
 </header>
+
+@code {
+    [Inject] private AuthenticationStateProvider AuthProvider { get; set; } = null!;
+    [Inject] private NavigationManager Navigation { get; set; } = null!;
+
+    private async Task Logout()
+    {
+        await ((SimpleAuthProvider)AuthProvider).Logout();
+        Navigation.NavigateTo("");
+    }
+}

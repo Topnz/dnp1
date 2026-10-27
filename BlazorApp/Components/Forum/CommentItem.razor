@@ -3,13 +3,18 @@
 <li class="list-group-item">
     <div class="d-flex justify-content-between">
         <strong>@AuthorName</strong>
-        @if (!isEditing)
-        {
-            <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-outline-secondary" @onclick="StartEditing">Rediger</button>
-                <button class="btn btn-sm btn-outline-danger" @onclick="() => OnDelete.InvokeAsync(Comment)">Slet</button>
-            </div>
-        }
+        <AuthorizeView>
+            <Authorized>
+                @* Only the author of the comment may edit or delete it *@
+                @if (!isEditing && context.User.GetUserId() == Comment.UserId)
+                {
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-secondary" @onclick="StartEditing">Rediger</button>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => OnDelete.InvokeAsync(Comment)">Slet</button>
+                    </div>
+                }
+            </Authorized>
+        </AuthorizeView>
     </div>
 
     @if (isEditing)

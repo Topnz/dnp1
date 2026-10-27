@@ -17,9 +17,10 @@ builder.Services.AddScoped<IPostRepository, PostFileRepository>();
 builder.Services.AddScoped<IUserRepository, UserFileRepository>();
 builder.Services.AddScoped<ICommentRepository, CommentFileRepository>();
 
-builder.Services.AddScoped<UsersService>();
-builder.Services.AddScoped<PostsService>();
-builder.Services.AddScoped<CommentsService>();
+builder.Services.AddScoped<IUsersService, UsersService>();
+builder.Services.AddScoped<IPostsService, PostsService>();
+builder.Services.AddScoped<ICommentsService, CommentsService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddExceptionHandler<BusinessExceptionHandler>();
 builder.Services.AddProblemDetails();

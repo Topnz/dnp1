@@ -9,9 +9,9 @@ namespace WebAPI.Controllers;
 [Route("[controller]")]
 public class PostsController : ControllerBase
 {
-    private readonly PostsService postsService;
+    private readonly IPostsService postsService;
 
-    public PostsController(PostsService postsService)
+    public PostsController(IPostsService postsService)
     {
         this.postsService = postsService;
     }

@@ -1,28 +1,32 @@
 @using ApiContracts
+@using BlazorApp.Auth
 @using BlazorApp.Services
 @inject ICommentService CommentService
 
 <div class="card">
     <div class="card-body">
         <h5 class="card-title">Skriv en kommentar</h5>
-        <ErrorMessage Message="@errorMessage"/>
+        <AuthorizeView>
+            <Authorized>
+                <ErrorMessage Message="@errorMessage"/>
 
-        <div class="mb-2">
-            <UserSelect Users="Users" @bind-Value="userId"/>
-        </div>
-        <div class="mb-2">
-            <textarea class="form-control" rows="3" placeholder="Din kommentar..." @bind="body"></textarea>
-        </div>
-        <button class="btn btn-primary" @onclick="AddCommentAsync" disabled="@isSaving">Tilføj kommentar</button>
+                <div class="mb-2">
+                    <textarea class="form-control" rows="3" placeholder="Din kommentar..." @bind="body"></textarea>
+                </div>
+                <button class="btn btn-primary" @onclick="AddCommentAsync" disabled="@isSaving">Tilføj kommentar</button>
+            </Authorized>
+            <NotAuthorized>
+                <p class="mb-0">Du skal <a href="login">logge ind</a> for at kommentere.</p>
+            </NotAuthorized>
+        </AuthorizeView>
     </div>
 </div>
 
 @code {
+    [CascadingParameter] public Task<AuthenticationState> State { get; set; } = null!;
     [Parameter, EditorRequired] public int PostId { get; set; }
-    [Parameter, EditorRequired] public List<UserDto> Users { get; set; } = new();
     [Parameter] public EventCallback<CommentDto> OnCommentAdded { get; set; }
 
-    private int? userId;
     private string body = "";
     private string? errorMessage;
     private bool isSaving;
@@ -30,9 +34,11 @@
     private async Task AddCommentAsync()
     {
         errorMessage = null;
+        AuthenticationState authenticationState = await State;
+        int? userId = authenticationState.User.GetUserId();
         if (userId is null)
         {
-            errorMessage = "Vælg en bruger";
+            errorMessage = "Du skal være logget ind";
             return;
         }
 

@@ -9,9 +9,9 @@ namespace WebAPI.Controllers;
 [Route("[controller]")]
 public class CommentsController : ControllerBase
 {
-    private readonly CommentsService commentsService;
+    private readonly ICommentsService commentsService;
 
-    public CommentsController(CommentsService commentsService)
+    public CommentsController(ICommentsService commentsService)
     {
         this.commentsService = commentsService;
     }

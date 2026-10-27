@@ -4,7 +4,7 @@ using RepositoryContracts;
 
 namespace BusinessLogic.Services;
 
-public class UsersService
+public class UsersService : IUsersService
 {
     private readonly IUserRepository userRepo;
 

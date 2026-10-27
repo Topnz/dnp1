@@ -1,13 +1,38 @@
 ﻿@page "/"
+@using BlazorApp.Auth
+@inject AuthenticationStateProvider AuthProvider
 
 <PageTitle>Forum</PageTitle>
 
 <h1>Velkommen til forummet</h1>
+
+<AuthorizeView>
+    <Authorized>
+        <h3>Hej, @context.User.Identity?.Name</h3>
+    </Authorized>
+    <NotAuthorized>
+        <p class="text-muted">Du er ikke logget ind.</p>
+    </NotAuthorized>
+</AuthorizeView>
 
 <p>Læs og skriv posts, og diskutér dem i kommentarerne.</p>
 
 <div class="d-flex gap-2">
     <a class="btn btn-primary" href="posts">Se posts</a>
     <a class="btn btn-outline-primary" href="posts/create">Skriv et post</a>
-    <a class="btn btn-outline-secondary" href="login">Log ind</a>
+    <AuthorizeView>
+        <Authorized>
+            <button class="btn btn-outline-secondary" @onclick="Logout">Log ud</button>
+        </Authorized>
+        <NotAuthorized>
+            <a class="btn btn-outline-secondary" href="login">Log ind</a>
+        </NotAuthorized>
+    </AuthorizeView>
 </div>
+
+@code {
+    private async Task Logout()
+    {
+        await ((SimpleAuthProvider)AuthProvider).Logout();
+    }
+}

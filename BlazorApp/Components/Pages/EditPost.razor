@@ -17,25 +17,41 @@
 }
 else
 {
-    <div class="card" style="max-width: 700px;">
-        <div class="card-body">
-            <div class="mb-3">
-                <label class="form-label">Titel</label>
-                <input class="form-control" @bind="title"/>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Indhold</label>
-                <textarea class="form-control" rows="6" @bind="body"></textarea>
-            </div>
-            <button class="btn btn-primary" @onclick="SaveAsync" disabled="@isSaving">Gem ændringer</button>
-            <a class="btn btn-link" href="posts/@Id">Annuller</a>
-        </div>
-    </div>
+    <AuthorizeView>
+        <Authorized>
+            @* Only the author of the post may edit it *@
+            @if (context.User.GetUserId() == postUserId)
+            {
+                <div class="card" style="max-width: 700px;">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Titel</label>
+                            <input class="form-control" @bind="title"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Indhold</label>
+                            <textarea class="form-control" rows="6" @bind="body"></textarea>
+                        </div>
+                        <button class="btn btn-primary" @onclick="SaveAsync" disabled="@isSaving">Gem ændringer</button>
+                        <a class="btn btn-link" href="posts/@Id">Annuller</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <p>Du kan kun redigere dine egne posts.</p>
+            }
+        </Authorized>
+        <NotAuthorized>
+            <p>Du skal <a href="login">logge ind</a> for at redigere et post.</p>
+        </NotAuthorized>
+    </AuthorizeView>
 }
 
 @code {
     [Parameter] public int Id { get; set; }
 
+    private int postUserId;
     private string title = "";
     private string body = "";
     private string? errorMessage;
@@ -48,6 +64,7 @@ else
         try
         {
             PostDto post = await PostService.GetPostAsync(Id);
+            postUserId = post.UserId;
             title = post.Title;
             body = post.Body;
             isLoaded = true;

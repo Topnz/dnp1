@@ -1,4 +1,6 @@
+using BlazorApp.Auth;
 using BlazorApp.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using BlazorApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +16,8 @@ builder.Services.AddScoped(sp => new HttpClient
 builder.Services.AddScoped<IUserService, HttpUserService>();
 builder.Services.AddScoped<IPostService, HttpPostService>();
 builder.Services.AddScoped<ICommentService, HttpCommentService>();
+builder.Services.AddScoped<AuthenticationStateProvider, SimpleAuthProvider>();
+builder.Services.AddAuthorizationCore();
 
 var app = builder.Build();
 

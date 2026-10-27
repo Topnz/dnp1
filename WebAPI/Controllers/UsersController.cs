@@ -9,9 +9,9 @@ namespace WebAPI.Controllers;
 [Route("[controller]")]
 public class UsersController : ControllerBase
 {
-    private readonly UsersService usersService;
+    private readonly IUsersService usersService;
 
-    public UsersController(UsersService usersService)
+    public UsersController(IUsersService usersService)
     {
         this.usersService = usersService;
     }

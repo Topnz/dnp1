@@ -4,12 +4,12 @@ using RepositoryContracts;
 
 namespace BusinessLogic.Services;
 
-public class PostsService
+public class PostsService : IPostsService
 {
     private readonly IPostRepository postRepo;
-    private readonly UsersService usersService;
+    private readonly IUsersService usersService;
 
-    public PostsService(IPostRepository postRepo, UsersService usersService)
+    public PostsService(IPostRepository postRepo, IUsersService usersService)
     {
         this.postRepo = postRepo;
         this.usersService = usersService;
