@@ -69,7 +69,8 @@ public class PostsService : IPostsService
 
         if (!string.IsNullOrWhiteSpace(title))
         {
-            posts = posts.Where(p => p.Title.Contains(title, StringComparison.OrdinalIgnoreCase));
+            string lowered = title.ToLower();
+            posts = posts.Where(p => p.Title.ToLower().Contains(lowered));
         }
 
         return posts.ToList();

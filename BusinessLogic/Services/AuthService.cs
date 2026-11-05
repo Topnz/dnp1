@@ -16,8 +16,9 @@ public class AuthService : IAuthService
     {
         // Usernames are case-insensitive, matching the uniqueness check in UsersService.
         // NOTE: passwords are stored in plain text. A real system would store a salted hash instead.
+        string lowered = username.ToLower();
         User? user = userRepo.GetMany().FirstOrDefault(u =>
-            u.Username.Equals(username, StringComparison.OrdinalIgnoreCase) && u.Password == password);
+            u.Username.ToLower() == lowered && u.Password == password);
 
         return Task.FromResult(user);
     }

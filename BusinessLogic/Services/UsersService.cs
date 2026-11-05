@@ -62,7 +62,8 @@ public class UsersService : IUsersService
 
         if (!string.IsNullOrWhiteSpace(username))
         {
-            users = users.Where(u => u.Username.Contains(username, StringComparison.OrdinalIgnoreCase));
+            string lowered = username.ToLower();
+            users = users.Where(u => u.Username.ToLower().Contains(lowered));
         }
 
         return users.ToList();
@@ -83,8 +84,9 @@ public class UsersService : IUsersService
 
     private void EnsureUsernameIsAvailable(string username, int? exceptId = null)
     {
+        string lowered = username.ToLower();
         bool taken = userRepo.GetMany().Any(u =>
-            u.Id != exceptId && u.Username.Equals(username, StringComparison.OrdinalIgnoreCase));
+            u.Id != exceptId && u.Username.ToLower() == lowered);
 
         if (taken)
         {
